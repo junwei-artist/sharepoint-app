@@ -1,0 +1,57 @@
+==========================================
+SharePoint App - Quick Start Guide
+==========================================
+
+SETUP (First Time Only):
+------------------------
+Run the setup script to create virtual environment and install dependencies:
+
+  macOS/Linux:  ./setup.sh
+  Windows:      setup.bat
+
+
+RUN THE APPLICATION:
+--------------------
+After setup, run the application:
+
+  macOS/Linux:  ./run.sh
+  Windows:      run.bat
+
+
+REQUIREMENTS:
+-------------
+- Python 3.11 (must be installed and in PATH)
+- Internet connection (for downloading dependencies)
+
+
+WHAT THE SCRIPTS DO:
+--------------------
+setup.sh / setup.bat:
+  - Checks for Python 3.11
+  - Creates virtual environment (venv/)
+  - Installs all dependencies from requirements.txt
+  - Creates logs/ directory
+
+run.sh / run.bat:
+  - Activates virtual environment
+  - Verifies Python 3.11 is being used
+  - Launches the GUI control panel
+
+
+MANUAL SETUP (Alternative):
+----------------------------
+python3.11 -m venv venv
+source venv/bin/activate      # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+
+
+TROUBLESHOOTING:
+----------------
+- If Python 3.11 not found: Install Python 3.11 first
+- If permission denied: chmod +x setup.sh run.sh (macOS/Linux)
+- If venv corrupted: Delete venv/ folder and run setup again
+
+
+For more details, see README.md or SETUP.md
+

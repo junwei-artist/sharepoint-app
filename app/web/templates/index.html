@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SharePoint - File Browser</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📁 SharePoint File Browser</h1>
+            <div class="header-actions">
+                <button id="refreshBtn" class="btn btn-secondary">🔄 Refresh</button>
+                <button id="uploadBtn" class="btn btn-primary">📤 Upload</button>
+                <button id="newFolderBtn" class="btn btn-secondary">📁 New Folder</button>
+            </div>
+        </header>
+
+        <nav class="breadcrumbs" id="breadcrumbs">
+            <a href="/" class="breadcrumb">Home</a>
+        </nav>
+
+        <div class="view-controls">
+            <button id="listViewBtn" class="view-btn">📋 List</button>
+            <button id="thumbnailViewBtn" class="view-btn active">🖼️ Thumbnails</button>
+        </div>
+
+        <div id="loading" class="loading">Loading...</div>
+        <div id="error" class="error" style="display: none;"></div>
+
+        <!-- Upload Progress Bar -->
+        <div id="uploadProgressContainer" class="upload-progress-container" style="display: none;">
+            <div class="upload-progress-header">
+                <span id="uploadProgressFilename" class="upload-filename"></span>
+                <button id="uploadProgressClose" class="upload-close-btn" onclick="closeUploadProgress()">×</button>
+            </div>
+            <div class="upload-progress-bar-container">
+                <div id="uploadProgressBar" class="upload-progress-bar"></div>
+            </div>
+            <div class="upload-progress-info">
+                <span id="uploadProgressText" class="upload-progress-text">0%</span>
+                <span id="uploadProgressSpeed" class="upload-speed">0 KB/s</span>
+                <span id="uploadProgressSize" class="upload-size">0 / 0 MB</span>
+            </div>
+        </div>
+
+        <div id="fileList" class="file-list" style="display: none;"></div>
+        <div id="thumbnailGrid" class="thumbnail-grid"></div>
+
+        <input type="file" id="fileInput" multiple style="display: none;">
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
